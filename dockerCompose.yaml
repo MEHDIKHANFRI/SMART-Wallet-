@@ -19,6 +19,9 @@ services:
       - "8081:80"
     volumes:
       - .:/var/www/html
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
     depends_on:
       - mysql
 
