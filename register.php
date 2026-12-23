@@ -31,6 +31,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $insert->execute([$fullName, $email, $passwordHash]);
             $message = 'Votre compte a été créé avec succès !';
             $messageType = 'success';
+            header('Location: dashboard.php');
+            exit;
            
         }
     }
