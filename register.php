@@ -5,23 +5,20 @@ $message = '';
 $messageType = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $fullName = $_POST['full_name'] ?? '';
-    $email = $_POST['email'] ?? '';
-    $password = $_POST['password'] ?? '';
+    $fullName = trim($_POST['full_name']) ?? '';
+    $email = trim($_POST['email']) ?? '';
+    $password = trim($_POST['password']) ?? '';
 
     if ($fullName === '' || $email === '' || $password === '') {
         $message = 'Veuillez remplir tous les champs.';
-        $messageType = 'error';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $message = 'Adresse e-mail invalide.';
-        $messageType = 'error';
     } else {
         $check = $conn->prepare('SELECT id_users FROM users WHERE email = ?');
         $check->execute([$email]);
 
         if ($check->fetch()) {
             $message = 'Cette adresse e-mail est déjà utilisée.';
-            $messageType = 'error';
         } else {
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
             $insert = $conn->prepare(
@@ -31,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $insert->execute([$fullName, $email, $passwordHash]);
             $message = 'Votre compte a été créé avec succès !';
             $messageType = 'success';
-            header('Location: dashboard.php');
+            header('Location: affichageLogin.php');
             exit;
            
         }

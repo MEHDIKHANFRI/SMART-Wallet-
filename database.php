@@ -1,5 +1,5 @@
 <?php
-$host = 'mysql';
+$host = 'smart-wallet';
 $db = 'smartWallet';
 $user = 'root';
 $pass = getenv('MYSQL_ROOT_PASSWORD');
@@ -10,5 +10,5 @@ try {
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 } catch (PDOException $e) {
-    exit('Erreur de connexion à la base de données.');
+     die('Erreur PDO : ' . $e->getMessage());
 }
