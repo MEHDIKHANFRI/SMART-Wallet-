@@ -36,12 +36,10 @@ require_once 'register.php';
             </div>
 
             <?php
-if ($message !== '') {
-    $messageClasses = $messageType === 'success' ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700';
-
-    echo '<p class="rounded-lg p-3 text-sm ' . $messageClasses . '">' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8') . '</p>';
-}
-?>
+                if ($message !== '') {
+                echo '<p class="rounded-lg p-3 text-sm ' . '">' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8') . '</p>';
+                }
+            ?>
 
             <button
                 type="submit"

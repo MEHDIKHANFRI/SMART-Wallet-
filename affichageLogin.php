@@ -41,12 +41,10 @@ require_once 'login.php';
             <a href="index.php" class="font-semibold text-emerald-700 hover:underline">Créer un compte</a>
         </p>
         <?php
-if ($message !== '') {
-    echo '<p class="rounded-lg bg-red-50 p-3 text-sm text-red-700">'
-        . htmlspecialchars($message, ENT_QUOTES, 'UTF-8')
-        . '</p>';
-}
-?>
+        if ($message !== '') {
+        echo '<p class="rounded-lg bg-red-50 p-3 text-sm text-red-700">'. htmlspecialchars($message, ENT_QUOTES, 'UTF-8'). '</p>';
+        }
+        ?>
     </main>
 </body>
 </html>
